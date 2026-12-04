@@ -6,7 +6,7 @@ controllers:
         nameOverride: stalwart
         image:
           repository: stalwartlabs/stalwart
-          tag: v1.2.2
+          tag: v1.2.3
           # probes:
           #   liveness:
           #     enabled: true
