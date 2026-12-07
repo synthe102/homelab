@@ -18,6 +18,8 @@ spec:
             repo: homelab
           - org: synthe102
             repo: volcan-bot
+          - org: synthe102
+            repo: dotfiles
   template:
     metadata:
       name: 'gha-runner-{{.org}}-{{.repo}}'
