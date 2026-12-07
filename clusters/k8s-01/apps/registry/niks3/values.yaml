@@ -18,6 +18,17 @@ s3:
 auth:
   # API token for `niks3 push` and the GC CronJob (Password generator in configs/secrets.yaml).
   existingSecret: niks3-api-token
+  # GitHub Actions OIDC: lets CI push build results without the static token.
+  # Only synthe102/dotfiles main-branch runs get the write scope; PR jobs can
+  # still substitute from the cache but cannot upload.
+  oidcProviders:
+    github:
+      issuer: https://token.actions.githubusercontent.com
+      audience: https://nix-cache.k8s-01.suslian.engineer
+      bound_claims:
+        repository: ["synthe102/dotfiles"]
+        ref: ["refs/heads/main"]
+      scopes: ["write"]
 signing:
   existingSecret: niks3-signing
   keys:
