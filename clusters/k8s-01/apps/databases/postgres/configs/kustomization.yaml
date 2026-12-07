@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - db.yaml
   - vaultwarden.yaml
+  - niks3.yaml

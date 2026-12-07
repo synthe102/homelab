@@ -1,0 +1,38 @@
+---
+image:
+  # renovate: datasource=docker depName=ghcr.io/mic92/niks3
+  tag: v1.19.0
+replicaCount: 1
+database:
+  # Connection string for the niks3 database on the shared CNPG cluster,
+  # built by configs/secrets.yaml from the postgres-app secret.
+  existingSecret: niks3-pg
+  secretKey: uri
+s3:
+  endpoint: rook-ceph-rgw-ceph-objectstore.rook-ceph.svc
+  bucket: niks3
+  region: us-east-1
+  useSSL: false
+  bucketLookup: path
+  existingSecret: niks3-s3
+auth:
+  # API token for `niks3 push` and the GC CronJob (Password generator in configs/secrets.yaml).
+  existingSecret: niks3-api-token
+signing:
+  existingSecret: niks3-signing
+  keys:
+    - nix-cache.k8s-01.suslian.engineer-1
+cacheURL: https://nix-cache.k8s-01.suslian.engineer
+# Ceph RGW is cluster-internal, so serve NAR reads through niks3 instead of
+# presigned redirects.
+readProxy:
+  enabled: true
+ingress:
+  enabled: false
+metrics:
+  serviceMonitor:
+    enabled: true
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi

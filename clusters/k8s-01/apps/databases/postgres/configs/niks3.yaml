@@ -1,0 +1,49 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: niks3
+spec:
+  name: niks3
+  owner: default
+  cluster:
+    name: postgres
+---
+# Lets the niks3 app (namespace niks3) read the postgres-app secret through an
+# ExternalSecrets kubernetes SecretStore, to build its own connection string.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: niks3-pg-reader
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    resourceNames:
+      - postgres-app
+    verbs:
+      - get
+  - apiGroups:
+      - authorization.k8s.io
+    resources:
+      - selfsubjectrulesreviews
+    verbs:
+      - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: niks3-pg-reader
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+subjects:
+  - kind: ServiceAccount
+    name: niks3-pg-reader
+    namespace: niks3
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: niks3-pg-reader
