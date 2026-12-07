@@ -15,7 +15,8 @@ spec:
       repoURL: 'https://github.com/synthe102/homelab.git'
       targetRevision: HEAD
     - chart: niks3
-      repoURL: oci://ghcr.io/mic92/charts
+      # ArgoCD resolves oci:// repoURLs verbatim, so it must include the chart name.
+      repoURL: oci://ghcr.io/mic92/charts/niks3
       # renovate: datasource=helm depName=niks3 registryUrl=oci://ghcr.io/mic92/charts
       targetRevision: 1.19.0
       helm:
