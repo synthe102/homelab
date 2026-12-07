@@ -18,6 +18,14 @@ s3:
 auth:
   # API token for `niks3 push` and the GC CronJob (Password generator in configs/secrets.yaml).
   existingSecret: niks3-api-token
+  oidcProviders:
+    github:
+      issuer: https://token.actions.githubusercontent.com
+      audience: https://nix-cache.k8s-01.suslian.engineer
+      bound_claims:
+        repository: ["synthe102/dotfiles"]
+        ref: ["refs/heads/main"]
+      scopes: ["write"]
 signing:
   existingSecret: niks3-signing
   keys:
