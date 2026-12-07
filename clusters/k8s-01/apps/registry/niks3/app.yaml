@@ -1,0 +1,36 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: &name niks3
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - path: clusters/k8s-01/apps/registry/niks3/configs
+      repoURL: 'https://github.com/synthe102/homelab.git'
+      targetRevision: HEAD
+    - chart: niks3
+      repoURL: oci://ghcr.io/mic92/charts
+      # renovate: datasource=helm depName=niks3 registryUrl=oci://ghcr.io/mic92/charts
+      targetRevision: 1.19.0
+      helm:
+        valueFiles:
+          - $values/clusters/k8s-01/apps/registry/niks3/values.yaml
+    - repoURL: 'https://github.com/synthe102/homelab.git'
+      targetRevision: HEAD
+      ref: values
+  destination:
+    name: in-cluster
+    namespace: *name
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
