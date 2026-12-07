@@ -40,6 +40,10 @@ ingress:
 metrics:
   serviceMonitor:
     enabled: true
+# Renders the upstream dashboard (deploy/helm/niks3/files/niks3.json in
+# Mic92/niks3) as a ConfigMap labeled grafana_dashboard=1 for Grafana's sidecar.
+grafanaDashboard:
+  enabled: true
 resources:
   requests:
     cpu: 50m
