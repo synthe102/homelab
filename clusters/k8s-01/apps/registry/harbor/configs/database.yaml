@@ -9,7 +9,7 @@ spec:
   instances: 2
   primaryUpdateStrategy: supervised
   imageCatalogRef:
-    apiVersion: postgresql.cnpg.io/v1
+    apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
     name: postgresql
     major: 19
