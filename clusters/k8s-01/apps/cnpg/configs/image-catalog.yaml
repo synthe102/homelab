@@ -1,0 +1,19 @@
+---
+# extensions entries mount as ImageVolumes and require PostgreSQL 18+ (extension_control_path)
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 17
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      image: ghcr.io/cloudnative-pg/postgresql:17.12-standard-trixie
+    - major: 18
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+      extensions:
+        - name: pgvector
+          image:
+            # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
+            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie

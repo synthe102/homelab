@@ -7,6 +7,10 @@ metadata:
     argocd.argoproj.io/sync-wave: "-2"
 spec:
   instances: 2
+  imageCatalogRef:
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 18
   affinity:
     nodeSelector:
       kubernetes.io/arch: amd64
