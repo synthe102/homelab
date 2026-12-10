@@ -9,7 +9,7 @@ spec:
   imageCatalogRef:
     kind: ClusterImageCatalog
     name: postgresql
-    major: 17
+    major: 19
   managed:
     roles:
       - name: &name authentik

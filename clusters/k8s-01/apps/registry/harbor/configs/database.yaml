@@ -11,7 +11,7 @@ spec:
   imageCatalogRef:
     kind: ClusterImageCatalog
     name: postgresql
-    major: 18
+    major: 19
   affinity:
     nodeSelector:
       kubernetes.io/arch: amd64

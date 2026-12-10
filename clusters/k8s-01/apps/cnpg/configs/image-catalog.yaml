@@ -17,3 +17,6 @@ spec:
           image:
             # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
             reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
+    - major: 19
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
