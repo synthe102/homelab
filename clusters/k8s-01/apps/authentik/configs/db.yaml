@@ -5,6 +5,10 @@ metadata:
   name: authentik-db
 spec:
   instances: 2
+  imageCatalogRef:
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 17
   managed:
     roles:
       - name: &name authentik

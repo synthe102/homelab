@@ -5,6 +5,10 @@ metadata:
   name: postgres
 spec:
   instances: 2
+  imageCatalogRef:
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 17
   bootstrap:
     initdb:
       database: default

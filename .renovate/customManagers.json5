@@ -15,6 +15,12 @@
         // # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
         // image: factory.talos.dev/metal-installer-secureboot/<hash>:v1.13.2
         "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*image: \\S+:(?<currentValue>[v|\\d]\\S+)",
+        // # renovate: datasource=docker depName=ghcr.io/tensorchord/cloudnative-vectorchord
+        // imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.3.0
+        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*imageName: \\S+:(?<currentValue>[v|\\d]\\S+)",
+        // # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
+        // reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
+        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*reference: \\S+:(?<currentValue>[v|\\d]\\S+)",
       ],
       datasourceTemplate: "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}",
     },

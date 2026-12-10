@@ -1,0 +1,25 @@
+---
+# Cluster-wide image catalog shared by every CNPG Cluster via
+# spec.imageCatalogRef. Renovate bumps the image tags here; all clusters on a
+# given major roll to the new image automatically. Major upgrades stay manual:
+# change spec.imageCatalogRef.major on each Cluster.
+# The extensions stanza (PostgreSQL 18+ only, mounted as ImageVolumes via
+# extension_control_path) lets a Cluster enable an extension by name in
+# spec.postgresql.extensions; the Database resource then runs CREATE EXTENSION.
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 17
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      image: ghcr.io/cloudnative-pg/postgresql:17.12-standard-trixie
+    - major: 18
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+      extensions:
+        - name: pgvector
+          image:
+            # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
+            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
