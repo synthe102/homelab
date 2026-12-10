@@ -5,6 +5,7 @@ metadata:
   name: authentik-db
 spec:
   instances: 2
+  primaryUpdateStrategy: supervised
   imageCatalogRef:
     kind: ClusterImageCatalog
     name: postgresql
