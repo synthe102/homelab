@@ -37,6 +37,8 @@ jobs:
           TARGET_BRANCH: ${{ github.head_ref }}
           REPO: ${{ github.repository }}
         run: |
+          # Pin Argo CD chart: 10.20.9 (app v3.6.6) fails to render buildkite-agent
+          # (external schema $ref, argoproj/argo-cd#31663). Unpin once fixed upstream.
           docker run \
             --network=host \
             -v /var/run/docker.sock:/var/run/docker.sock \
@@ -47,6 +49,7 @@ jobs:
             -e REPO \
             dagandersen/argocd-diff-preview:${ARGOCD_DIFF_PREVIEW_VERSION} \
             --kind-options '--config /base-branch/.github/hack/kind.yaml' \
+            --argocd-chart-version 10.20.6 \
             --diff-ignore '([a-z0-9]{5}-[bt]-[a-z]|checksum/(secret|init-config):)'
       - name: Post diff as comment
         env:
