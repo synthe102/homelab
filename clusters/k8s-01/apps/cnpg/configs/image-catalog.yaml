@@ -1,11 +1,5 @@
 ---
-# Cluster-wide image catalog shared by every CNPG Cluster via
-# spec.imageCatalogRef. Renovate bumps the image tags here; all clusters on a
-# given major roll to the new image automatically. Major upgrades stay manual:
-# change spec.imageCatalogRef.major on each Cluster.
-# The extensions stanza (PostgreSQL 18+ only, mounted as ImageVolumes via
-# extension_control_path) lets a Cluster enable an extension by name in
-# spec.postgresql.extensions; the Database resource then runs CREATE EXTENSION.
+# extensions entries mount as ImageVolumes and require PostgreSQL 18+ (extension_control_path)
 apiVersion: postgresql.cnpg.io/v1
 kind: ClusterImageCatalog
 metadata:
