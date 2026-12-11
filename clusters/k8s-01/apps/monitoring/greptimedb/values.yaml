@@ -1,0 +1,28 @@
+---
+fullnameOverride: greptimedb
+image:
+  # renovate: datasource=docker depName=greptime/greptimedb
+  tag: v1.3.2
+objectStorage:
+  credentials:
+    existingSecretName: s3-greptimedb
+  s3:
+    bucket: greptimedb
+    root: greptimedb
+    endpoint: http://rook-ceph-rgw-ceph-objectstore.rook-ceph.svc
+    region: us-east-1
+    cacheCapacity: 10GiB
+persistence:
+  enabled: true
+  storageClass: ceph-block
+  size: 20Gi
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+monitoring:
+  enabled: true
+logging:
+  onlyLogToStdout: true

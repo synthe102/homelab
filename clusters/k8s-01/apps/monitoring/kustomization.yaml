@@ -5,6 +5,7 @@ resources:
   - kube-prometheus-stack
   - grafana-mcp
   - gatus
+  - greptimedb
   - loki
   - mimir
   - mimir-kafka
