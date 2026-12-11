@@ -16,7 +16,7 @@ spec:
       targetRevision: HEAD
     - chart: greptimedb-standalone
       repoURL: https://greptimeteam.github.io/helm-charts
-      targetRevision: 1.3.3
+      targetRevision: 1.3.4
       helm:
         valueFiles:
           - $values/clusters/k8s-01/apps/monitoring/greptimedb/values.yaml
