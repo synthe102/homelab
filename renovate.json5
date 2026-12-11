@@ -11,6 +11,12 @@
       automerge: true,
     },
     {
+      description: 'Pin cloudnative-pg PostgreSQL image catalog entries to their major',
+      matchPackageNames: ['ghcr.io/cloudnative-pg/postgresql'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
       description: 'Disable automerge for Talos packages',
       matchPackageNames: ['ghcr.io/siderolabs/talosctl', 'ghcr.io/siderolabs/installer'],
       automerge: false,
