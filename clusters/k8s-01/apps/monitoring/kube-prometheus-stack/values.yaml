@@ -83,8 +83,7 @@ grafana:
         - sh
         - -c
         - |
-          apk add --no-cache curl unzip
-          curl -fsSL -o /tmp/plugin.zip https://github.com/GreptimeTeam/greptimedb-grafana-datasource/releases/download/v3.0.4/info8fcc-greptimedb-datasource-unsigned.zip
+          wget -q -O /tmp/plugin.zip https://github.com/GreptimeTeam/greptimedb-grafana-datasource/releases/download/v3.0.4/info8fcc-greptimedb-datasource-unsigned.zip
           unzip -q -o /tmp/plugin.zip -d /var/lib/grafana/plugins
           rm -f /tmp/plugin.zip
       volumeMounts:
