@@ -74,6 +74,27 @@ grafana:
       api_url: "https://auth.suslian.engineer/application/o/userinfo/"
       role_attribute_path: contains(groups, 'Admins') && 'Admin' || 'Viewer'
   envFromSecret: auth
+  # renovate: datasource=github-releases depName=GreptimeTeam/greptimedb-grafana-datasource
+  extraInitContainers:
+    - name: install-greptimedb-plugin
+      # renovate: datasource=docker depName=library/alpine
+      image: alpine:3.22
+      command:
+        - sh
+        - -c
+        - |
+          wget -q -O /tmp/plugin.zip https://github.com/GreptimeTeam/greptimedb-grafana-datasource/releases/download/v3.0.4/info8fcc-greptimedb-datasource-unsigned.zip
+          unzip -q -o /tmp/plugin.zip -d /var/lib/grafana/plugins
+          rm -f /tmp/plugin.zip
+      volumeMounts:
+        - name: grafana-plugins
+          mountPath: /var/lib/grafana/plugins
+  extraVolumes:
+    - name: grafana-plugins
+      emptyDir: {}
+  extraVolumeMounts:
+    - name: grafana-plugins
+      mountPath: /var/lib/grafana/plugins
   route:
     main:
       enabled: true
@@ -87,6 +108,9 @@ grafana:
           sectionName: https-k8s-01
   env:
     GF_SERVER_ROOT_URL: https://grafana.k8s-01.suslian.engineer
+    # The GreptimeDB plugin is not published in the Grafana catalog; it is
+    # installed unsigned by the initContainer above.
+    GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: info8fcc-greptimedb-datasource
   datasources:
     datasources.yaml:
       apiVersion: 1
@@ -132,6 +156,28 @@ grafana:
                   value: pod
               customQuery: true
               query: '{$${__tags}} | trace_id = "$${__trace.traceId}"'
+        - name: GreptimeDB-Prometheus
+          type: prometheus
+          uid: greptimedb-prom
+          access: proxy
+          url: http://greptimedb.monitoring.svc.cluster.local:4000/v1/prometheus
+        - name: GreptimeDB-Jaeger
+          type: jaeger
+          uid: greptimedb-jaeger
+          access: proxy
+          url: http://greptimedb.monitoring.svc.cluster.local:4000/v1/jaeger
+        - name: GreptimeDB
+          type: info8fcc-greptimedb-datasource
+          uid: greptimedb
+          access: proxy
+          url: http://greptimedb.monitoring.svc.cluster.local:4000
+          jsonData:
+            # The plugin backend reads the server address from jsonData, not
+            # the top-level url.
+            host: greptimedb.monitoring.svc.cluster.local
+            port: 4000
+            protocol: http
+            defaultDatabase: public
   dashboardProviders:
     dashboardproviders.yaml:
       apiVersion: 1
