@@ -171,6 +171,13 @@ grafana:
           uid: greptimedb
           access: proxy
           url: http://greptimedb.monitoring.svc.cluster.local:4000
+          jsonData:
+            # The plugin backend reads the server address from jsonData, not
+            # the top-level url.
+            host: greptimedb.monitoring.svc.cluster.local
+            port: 4000
+            protocol: http
+            defaultDatabase: public
   dashboardProviders:
     dashboardproviders.yaml:
       apiVersion: 1
