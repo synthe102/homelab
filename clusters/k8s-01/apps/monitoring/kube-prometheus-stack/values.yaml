@@ -78,7 +78,7 @@ grafana:
   extraInitContainers:
     - name: install-greptimedb-plugin
       # renovate: datasource=docker depName=library/alpine
-      image: alpine:3.22
+      image: alpine:3.25
       command:
         - sh
         - -c
