@@ -115,11 +115,11 @@ podLogsViaLoki:
   enabled: true
   collector: alloy-logs
   extraLogProcessingStages: |-
-    # Extract trace/span IDs from JSON log lines in every namespace for
-    # trace-log correlation. Kept as structured metadata rather than labels:
-    # a per-trace label would explode Loki stream cardinality, while
-    # GreptimeDB stores structured metadata in the queryable
-    # structured_metadata JSON column of loki_logs.
+    // Extract trace/span IDs from JSON log lines in every namespace for
+    // trace-log correlation. Kept as structured metadata rather than labels:
+    // a per-trace label would explode Loki stream cardinality, while
+    // GreptimeDB stores structured metadata in the queryable
+    // structured_metadata JSON column of loki_logs.
     stage.json {
       expressions = {
         trace_id = "trace_id || traceId || traceID",
