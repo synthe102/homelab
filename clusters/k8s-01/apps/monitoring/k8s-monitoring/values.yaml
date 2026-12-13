@@ -115,21 +115,17 @@ podLogsViaLoki:
   enabled: true
   collector: alloy-logs
   extraLogProcessingStages: |-
-    stage.match {
-      selector = "{namespace=\"open-nitro\", service_name=~\"open-nitro-controller|open-nitro-dpu\"}"
-
-      stage.json {
-        expressions = {
-          trace_id = "trace_id",
-          span_id  = "span_id",
-        }
+    stage.json {
+      expressions = {
+        trace_id = "trace_id || traceId || traceID",
+        span_id  = "span_id || spanId || spanID",
       }
+    }
 
-      stage.structured_metadata {
-        values = {
-          trace_id = "trace_id",
-          span_id  = "span_id",
-        }
+    stage.structured_metadata {
+      values = {
+        trace_id = "trace_id",
+        span_id  = "span_id",
       }
     }
 applicationObservability:
