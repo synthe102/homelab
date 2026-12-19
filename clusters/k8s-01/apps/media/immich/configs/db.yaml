@@ -6,14 +6,14 @@ metadata:
 spec:
   instances: 2
   primaryUpdateStrategy: supervised
-  # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:19-minimal-bookworm
+  # renovate: datasource=docker depName=ghcr.io/tensorchord/cloudnative-vectorchord
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.4.3
   postgresql:
-    extensions:
-      - name: pgvector
-        image:
-          # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-bookworm
+    parameters:
+      lc_messages: "C"
+      lc_monetary: "C"
+      lc_numeric: "C"
+      lc_time: "C"
   managed:
     roles:
       - name: immich
