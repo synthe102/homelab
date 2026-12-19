@@ -6,8 +6,11 @@ metadata:
 spec:
   instances: 2
   primaryUpdateStrategy: supervised
-  # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:19-minimal-bookworm
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 19
   postgresql:
     parameters:
       lc_messages: "C"
@@ -16,9 +19,6 @@ spec:
       lc_time: "C"
     extensions:
       - name: pgvector
-        image:
-          # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-bookworm
   managed:
     roles:
       - name: immich
