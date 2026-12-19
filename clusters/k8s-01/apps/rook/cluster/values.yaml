@@ -7,7 +7,7 @@ toolbox:
 cephClusterSpec:
   cephVersion:
     # renovate: datasource=docker depName=quay.io/ceph/ceph
-    image: quay.io/ceph/ceph:v21.2.0
+    image: quay.io/ceph/ceph:v21.2.1
   cephConfig:
     global:
       mon_max_pg_per_osd: "400"
