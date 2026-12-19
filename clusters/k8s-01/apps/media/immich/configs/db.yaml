@@ -7,7 +7,7 @@ spec:
   instances: 2
   primaryUpdateStrategy: supervised
   # renovate: datasource=docker depName=ghcr.io/tensorchord/cloudnative-vectorchord
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.3.0
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.3.0
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
