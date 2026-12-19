@@ -1,5 +1,8 @@
 ---
 # extensions entries mount as ImageVolumes and require PostgreSQL 18+ (extension_control_path)
+# Images are pinned by digest: the upstream floating tags were observed being
+# rebuilt in place (pgvector 0.8.7 -> 1.0.0 under the same tag), which split
+# nodes running different bits behind IfNotPresent caching. Bump digests deliberately.
 apiVersion: postgresql.cnpg.io/v1
 kind: ClusterImageCatalog
 metadata:
@@ -8,20 +11,20 @@ spec:
   images:
     - major: 17
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-      image: ghcr.io/cloudnative-pg/postgresql:17.12-standard-trixie
+      image: ghcr.io/cloudnative-pg/postgresql:17.12-standard-trixie@sha256:62cafa130f7d25a361fbd8aed057890ca63452ef52fad3599003b145b9be6cf2
     - major: 18
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5
       extensions:
         - name: pgvector
           image:
             # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
-            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
+            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie@sha256:15b5b18ae018529f6b68045affa6cbeb36bbda63079451a215e51b3ae85b64a7
     - major: 19
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:9955fe9f9b675c4c4ac3891b96ea58a69dc7e029211c9d6a6cd1b2b68deb57c9
       extensions:
         - name: pgvector
           image:
             # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
-            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie
+            reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie@sha256:791583eba7f8ac1c213baf1aa411fe32c736ae3f8f10c6f3ab921c362d79358f
