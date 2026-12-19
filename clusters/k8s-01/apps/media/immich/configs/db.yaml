@@ -17,8 +17,6 @@ spec:
       lc_monetary: "C"
       lc_numeric: "C"
       lc_time: "C"
-    extensions:
-      - name: pgvector
   managed:
     roles:
       - name: immich
