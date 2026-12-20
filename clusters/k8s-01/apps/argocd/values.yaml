@@ -14,6 +14,11 @@ configs:
       hs.status = "Healthy"
       hs.message = "Ingress not used"
       return hs
+    resource.customizations.health.velero.io_Backup: |
+      hs = {}
+      hs.status = "Healthy"
+      hs.message = "Backup CR health not tracked by ArgoCD"
+      return hs
     dex.config: |
       connectors:
       - config:
