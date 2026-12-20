@@ -6,49 +6,145 @@ metaMonitoring:
     enabled: true
   prometheusRule:
     enabled: true
-ingester:
-  persistentVolume:
-    size: 10Gi
+# Single replica per component, classic distributor -> ingester push path.
+# Sized for ~15k samples/s and ~515k active series (measured 2026-12-20).
+distributor:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
-store_gateway:
+ingester:
+  replicas: 1
+  zoneAwareReplication:
+    enabled: false
+  persistentVolume:
+    size: 20Gi
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 6Gi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
 querier:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  extraEnvFrom:
+    - secretRef:
+        name: rook-ceph-object-user-ceph-objectstore-mimir
+query_frontend:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+query_scheduler:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+store_gateway:
+  replicas: 1
+  zoneAwareReplication:
+    enabled: false
+  persistentVolume:
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
 compactor:
   extraArgs:
     "compactor.blocks-retention-period": "720h"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
 ruler:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
 alertmanager:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
+gateway:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+rollout_operator:
+  enabled: false
 minio:
   enabled: false
-distributor:
-  replicas: 2
 kafka:
   enabled: false
 mimir:
   structuredConfig:
+    # Chart 6.x defaults to Kafka ingest storage; opt out and re-enable the
+    # classic push path with single-replica rings (Mimir defaults RF to 3).
     ingest_storage:
-      enabled: true
-      kafka:
-        address: mimir-kafka-bootstrap.monitoring.svc.cluster.local:9092
-        auto_create_topic_enabled: false
-        auto_create_topic_default_partitions: 12
-        topic: mimir-ingest
+      enabled: false
+    ingester:
+      push_grpc_method_enabled: true
+      ring:
+        replication_factor: 1
+    store_gateway:
+      sharding_ring:
+        replication_factor: 1
     common:
       storage:
         backend: s3
