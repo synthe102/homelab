@@ -1,8 +1,5 @@
-.envrc
 **/.terraform
-**.tfvars# Devenv
-.devenv*
-devenv.local.nix
+**.tfvars
 
 # direnv
 .direnv

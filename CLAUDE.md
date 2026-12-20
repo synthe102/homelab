@@ -37,15 +37,15 @@ Helm values are kept in a co-located `values.yaml` and referenced by the chart s
 
 ## Development Environment
 
-Uses [devenv](https://devenv.sh/) (Nix-based) with direnv integration. Enter the dev shell automatically via `direnv allow` or manually via `devenv shell`.
+Uses a plain Nix flake (`flake.nix`) with direnv integration. Enter the dev shell automatically via `direnv allow` or manually via `nix develop`.
 
-### Available Tools (via devenv)
+### Available Tools (via the flake dev shell)
 
 `talosctl`, `just`, `k9s`, `cilium-cli`, `argocd`, `bws`, `velero`, `kopia`, `kind`, `vcluster`, `opentofu`, `uv`, `golangci-lint`
 
 ### YAML Formatting
 
-yamlfmt runs as a pre-commit git hook (configured in `devenv.nix`). Config in `.yamlfmt.yaml`:
+yamlfmt runs as a pre-commit git hook (configured in `flake.nix` via git-hooks.nix, exposed as `nix build .#checks.<system>.pre-commit-check`). Config in `.yamlfmt.yaml`:
 - Formatter type: `basic`
 - Document start markers (`---`) are required
 
