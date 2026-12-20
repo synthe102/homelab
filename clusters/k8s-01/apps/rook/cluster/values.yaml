@@ -10,13 +10,26 @@ cephClusterSpec:
     image: quay.io/ceph/ceph:v21.2.1
   cephConfig:
     global:
-      mon_max_pg_per_osd: "400"
+      mon_max_pg_per_osd: "500"
   security:
     cephx:
       daemon:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 4
         keyType: aes256k
+  healthCheck:
+    muteHealthWarning:
+      # Kernel < 7.0 doesn't support aes256k for kernel-mounted clients (krbd/CephFS).
+      # CSI and rbdMirrorPeer keys must stay on aes until nodes run kernel 7.0+.
+      # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
+      AUTH_INSECURE_CLIENT_KEY_TYPE:
+        policy: mute
+      AUTH_INSECURE_KEYS_ALLOWED:
+        policy: mute
+      AUTH_INSECURE_KEYS_CREATABLE:
+        policy: mute
+      AUTH_EMERGENCY_CIPHERS_SET:
+        policy: mute
   dashboard:
     enabled: true
     urlPrefix: /
