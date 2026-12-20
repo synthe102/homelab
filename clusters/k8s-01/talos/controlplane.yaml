@@ -425,6 +425,12 @@ cluster:
       - api.k8s-01.suslian.engineer
     disablePodSecurityPolicy: true # Disable PodSecurityPolicy in the API server and default manifests.
     extraArgs:
+      # Restore upstream default anonymous authn so the service account issuer
+      # discovery endpoints (/.well-known/openid-configuration, /openid/v1/jwks)
+      # are reachable without credentials. Talos defaults this to false; access
+      # stays restricted by RBAC (system:service-account-issuer-discovery bound
+      # to system:unauthenticated, see kube-system/service-account-issuer-discovery).
+      anonymous-auth: "true"
       feature-gates: GenericWorkload=true
       runtime-config: scheduling.k8s.io/v1beta1=true
     # Configure the API server admission plugins.
