@@ -1,0 +1,16 @@
+---
+# Allows unauthenticated access to the service account issuer discovery
+# endpoints (/.well-known/openid-configuration and /openid/v1/jwks) so
+# external systems can fetch the cluster's JWKS without credentials.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: service-account-issuer-discovery-anonymous
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:service-account-issuer-discovery
+subjects:
+  - kind: Group
+    name: system:unauthenticated
+    apiGroup: rbac.authorization.k8s.io
