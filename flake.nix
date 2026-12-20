@@ -2,8 +2,11 @@
   description = "Homelab development environment";
 
   inputs = {
-    # Pinned to the rev previously locked in devenv.lock to keep package versions identical.
-    nixpkgs.url = "github:NixOS/nixpkgs/b86751bc4085f48661017fa226dee99fab6c651b";
+    # Resolved through the flake registry. At lock time nix follows the global
+    # registry entry (channels.nixos.org/nixpkgs-unstable); run `nix flake update nixpkgs`
+    # to pick up a new rev. (Interactive commands like `nix shell nixpkgs#...` resolve
+    # through the system registry to the system flake's locked rev instead.)
+    nixpkgs.url = "flake:nixpkgs";
 
     git-hooks = {
       url = "github:cachix/git-hooks.nix/580633fa3fe5fc0379905986543fd7495481913d";
