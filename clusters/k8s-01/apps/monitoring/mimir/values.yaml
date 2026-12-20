@@ -15,8 +15,8 @@ distributor:
       cpu: 100m
       memory: 128Mi
     limits:
-      cpu: "1"
-      memory: 512Mi
+      cpu: "2"
+      memory: 2Gi
   extraEnvFrom:
     - secretRef:
         name: rook-ceph-object-user-ceph-objectstore-mimir
@@ -142,6 +142,10 @@ mimir:
       push_grpc_method_enabled: true
       ring:
         replication_factor: 1
+        # Chart default is false (tuned for Kafka ingest storage); in classic
+        # mode a scaling-down ingester must deregister or its tokens stay in
+        # the ring and route traffic to the dead instance.
+        unregister_on_shutdown: true
     store_gateway:
       sharding_ring:
         replication_factor: 1
