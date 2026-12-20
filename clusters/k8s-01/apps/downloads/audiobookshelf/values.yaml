@@ -10,7 +10,7 @@ controllers:
         nameOverride: audiobookshelf
         image:
           repository: ghcr.io/advplyr/audiobookshelf
-          tag: 2.39.0
+          tag: 3.0.0
         env:
           UMASK: "022"
           TZ: "Europe/Paris"
