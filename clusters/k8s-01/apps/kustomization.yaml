@@ -24,6 +24,5 @@ resources:
   - falco
   - git
   - mail
-  - buildkite
   - security
   - registry
