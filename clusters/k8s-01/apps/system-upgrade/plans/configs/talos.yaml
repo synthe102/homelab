@@ -14,6 +14,11 @@ spec:
   policy:
     # Allow Ceph RBD volumes to detach before the node reboots.
     waitForVolumeDetach: true
+    # Full firmware reboot instead of kexec: kexec skips systemd-stub, so the
+    # UKI PCR signatures are never materialised and TPM-sealed STATE/EPHEMERAL
+    # volumes cannot be unsealed on SecureBoot nodes (siderolabs/talos#14680,
+    # #15028).
+    rebootMode: powercycle
   nodeSelector:
     matchExpressions:
       - key: kubernetes.io/os
