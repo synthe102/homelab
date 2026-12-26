@@ -8,7 +8,6 @@ resources:
   - monitoring
   - rook
   - cnpg
-  - strimzi
   - external-dns
   - external-secrets
   - cert-manager
