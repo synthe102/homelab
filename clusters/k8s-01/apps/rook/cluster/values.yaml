@@ -25,6 +25,12 @@ cephClusterSpec:
         keyGeneration: 1
         keepPriorKeyCountMax: 0
         keyType: aes256k
+      # Unused (no mirroring configured), but the peer key must be aes256k
+      # before allowedCiphers: [aes256k] can be set.
+      rbdMirrorPeer:
+        keyRotationPolicy: KeyGeneration
+        keyGeneration: 1
+        keyType: aes256k
   healthCheck:
     muteHealthWarning:
       AUTH_INSECURE_CLIENT_KEY_TYPE:
