@@ -5,7 +5,7 @@ metadata:
   name: immich
 spec:
   instances: 2
-  primaryUpdateStrategy: supervised
+  primaryUpdateStrategy: unsupervised
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
