@@ -18,7 +18,6 @@ cephClusterSpec:
       daemon:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 5
-        keyType: aes256k
       # Rotate CSI keys to aes256k: all nodes run kernel 7.3 (>= 7.0 required for
       # aes256k kernel mounts).
       # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
