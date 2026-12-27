@@ -13,6 +13,8 @@ cephClusterSpec:
       mon_max_pg_per_osd: "500"
   security:
     cephx:
+      allowedCiphers:
+        - aes256k
       daemon:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 5
@@ -25,8 +27,8 @@ cephClusterSpec:
         keyGeneration: 1
         keepPriorKeyCountMax: 0
         keyType: aes256k
-      # Unused (no mirroring configured), but the peer key must be aes256k
-      # before allowedCiphers: [aes256k] can be set.
+      # Unused (no mirroring configured); rotated to aes256k so all keys
+      # match allowedCiphers.
       rbdMirrorPeer:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 1
