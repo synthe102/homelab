@@ -18,9 +18,7 @@ cephClusterSpec:
         keyGeneration: 4
         keyType: aes256k
       # Rotate CSI keys to aes256k: all nodes run kernel 7.3 (>= 7.0 required for
-      # aes256k kernel mounts). keepPriorKeyCountMax keeps the old aes keys active
-      # until every node is drained so existing PVC mounts keep working; set it to
-      # 0 afterwards. status.cephx.csi was empty, so generation starts at 1.
+      # aes256k kernel mounts).
       # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
       csi:
         keyRotationPolicy: KeyGeneration
@@ -29,10 +27,6 @@ cephClusterSpec:
         keyType: aes256k
   healthCheck:
     muteHealthWarning:
-      # Kept while CSI keys finish rotating to aes256k (see security.cephx.csi):
-      # existing PVC mounts use the prior aes keys until every node is drained.
-      # Remove this block once ceph auth dump-keys shows all keys on aes256k.
-      # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
       AUTH_INSECURE_CLIENT_KEY_TYPE:
         policy: mute
       AUTH_INSECURE_KEYS_ALLOWED:
