@@ -17,11 +17,16 @@ cephClusterSpec:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 4
         keyType: aes256k
+      # Rotate CSI keys to aes256k: all nodes run kernel 7.3 (>= 7.0 required for
+      # aes256k kernel mounts).
+      # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
+      csi:
+        keyRotationPolicy: KeyGeneration
+        keyGeneration: 1
+        keepPriorKeyCountMax: 1
+        keyType: aes256k
   healthCheck:
     muteHealthWarning:
-      # Kernel < 7.0 doesn't support aes256k for kernel-mounted clients (krbd/CephFS).
-      # CSI and rbdMirrorPeer keys must stay on aes until nodes run kernel 7.0+.
-      # Ref: https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/cephx-key-rotation/
       AUTH_INSECURE_CLIENT_KEY_TYPE:
         policy: mute
       AUTH_INSECURE_KEYS_ALLOWED:
