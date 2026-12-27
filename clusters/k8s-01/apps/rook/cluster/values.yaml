@@ -35,12 +35,10 @@ cephClusterSpec:
         keyType: aes256k
   healthCheck:
     muteHealthWarning:
-      AUTH_INSECURE_CLIENT_KEY_TYPE:
-        policy: mute
-      AUTH_INSECURE_KEYS_ALLOWED:
-        policy: mute
-      AUTH_INSECURE_KEYS_CREATABLE:
-        policy: mute
+      # Rook keeps aes on the mon emergency cipher path by design
+      # (anti-lockout), so this warning fires regardless of key material.
+      # The other AUTH_INSECURE_* mutes are removed: all keys are aes256k
+      # and allowedCiphers refuses aes, so accidental aes keys warn again.
       AUTH_EMERGENCY_CIPHERS_SET:
         policy: mute
   dashboard:
