@@ -23,7 +23,7 @@ cephClusterSpec:
       csi:
         keyRotationPolicy: KeyGeneration
         keyGeneration: 1
-        keepPriorKeyCountMax: 1
+        keepPriorKeyCountMax: 0
         keyType: aes256k
   healthCheck:
     muteHealthWarning:
