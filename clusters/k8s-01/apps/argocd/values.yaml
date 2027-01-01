@@ -39,6 +39,13 @@ redis-ha:
   enabled: true
   exporter:
     enabled: true
+  haproxy:
+    hardAntiAffinity: false
+    deploymentStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 1
 controller:
   replicas: 1
   metrics:
